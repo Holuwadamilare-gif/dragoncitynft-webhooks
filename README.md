@@ -1,68 +1,74 @@
-# color-convert
+dragon-city-nft
+dragon-city-nft
 
-[![Build Status](https://travis-ci.org/Qix-/color-convert.svg?branch=master)](https://travis-ci.org/Qix-/color-convert)
+Where Empires Are Forged in Crystal Fire
 
-Color-convert is a color conversion library for JavaScript and node.
-It converts all ways between `rgb`, `hsl`, `hsv`, `hwb`, `cmyk`, `ansi`, `ansi16`, `hex` strings, and CSS `keyword`s (will round to closest):
+Beneath a burning sunset, an ancient dragon awakens above a city built between waterfalls, floating islands, and sapphire towers. Its blue crystal fire does not destroy — it awakens.
 
-```js
-var convert = require('color-convert');
+Dragon City is a limited collection of 1,000 fantasy NFTs on TON Testnet, where every dragon guards a district of the crystal empire — from the Ember Hatchlings of the river streets to the Crystal Fire Kings of the floating throne.
 
-convert.rgb.hsl(140, 200, 100);             // [96, 48, 59]
-convert.keyword.rgb('blue');                // [0, 0, 255]
+Enter the city. Claim your dragon. Rule the crystal sky.
 
-var rgbChannels = convert.rgb.channels;     // 3
-var cmykChannels = convert.cmyk.channels;   // 4
-var ansiChannels = convert.ansi16.channels; // 1
-```
+Short version (for marketplaces):
 
-# Install
+1,000 dragons. One crystal city. Forged in blue crystal fire on TON. Claim your dragon and rule the crystal sky.
 
-```console
-$ npm install color-convert
-```
+One-line version:
 
-# API
+Where empires are forged in crystal fire.
 
-Simply get the property of the _from_ and _to_ conversion that you're looking for.
+Collection Details
+Field	Value
+Name	Dragon City
+Total Supply	1,000
+Mint Price	0.1 TON
+Royalty	5%
+Network	TON Testnet
+Creator	Holuwadamilare-gif
+Telegram	@tinabil20
+Proceeds Wallet	UQAJyBsSVwRTVzJgrqlQ6EgDtb6Y8gQ-_ktaJuZITH9tayNW
+Collector Packages
+Package	Supply	Rarity	Price
+The First Dragon	1	1/1 Genesis	10 TON
+Crystal Fire King	19	Mythic	5 TON
+Golden Sovereign	60	Legendary	2 TON
+Sapphire Guardian	120	Epic	1 TON
+Crystal Wing	300	Rare	0.5 TON
+Ember Hatchling	500	Common	0.1 TON
+Repository Structure
+dragon-city-nft/
+├── README.md
+├── collection.json
+├── packages.json
+├── attributes.json
+├── config.json
+├── package.json
+├── tonconnect-manifest.json
+├── assets/
+│   ├── collection.png
+│   └── items/
+│       ├── 1.json ... 1000.json
+│       └── 1.png ... 1000.png
+├── contracts/
+│   ├── NftCollection.tact
+│   └── NftItem.tact
+└── scripts/
+    ├── validate-collection.mjs
+    └── validate-metadata.mjs
+Public URLs
+Collection metadata: https://raw.githubusercontent.com/Holuwadamilare-gif/dragon-city-nft/main/collection.json
+Packages: https://raw.githubusercontent.com/Holuwadamilare-gif/dragon-city-nft/main/packages.json
+Item metadata: https://raw.githubusercontent.com/Holuwadamilare-gif/dragon-city-nft/main/assets/items/{edition}.json
+Item image: https://raw.githubusercontent.com/Holuwadamilare-gif/dragon-city-nft/main/assets/items/{edition}.png
+Attributes
+Rarity, Package, Dragon Color, Breath, Wings, Eyes, Horns, Background, City District, Aura, Power Level, and Generation. Full distributions are in attributes.json.
 
-All functions have a rounded and unrounded variant. By default, return values are rounded. To get the unrounded (raw) results, simply tack on `.raw` to the function.
+Validation
+npm run validate
+npm run validate:metadata
+Expected output:
 
-All 'from' functions have a hidden property called `.channels` that indicates the number of channels the function expects (not including alpha).
+validate:metadata OK: 1000 JSON + 1000 PNG
+License
+All rights reserved by Holuwadamilare Comics.
 
-```js
-var convert = require('color-convert');
-
-// Hex to LAB
-convert.hex.lab('DEADBF');         // [ 76, 21, -2 ]
-convert.hex.lab.raw('DEADBF');     // [ 75.56213190997677, 20.653827952644754, -2.290532499330533 ]
-
-// RGB to CMYK
-convert.rgb.cmyk(167, 255, 4);     // [ 35, 0, 98, 0 ]
-convert.rgb.cmyk.raw(167, 255, 4); // [ 34.509803921568626, 0, 98.43137254901961, 0 ]
-```
-
-### Arrays
-All functions that accept multiple arguments also support passing an array.
-
-Note that this does **not** apply to functions that convert from a color that only requires one value (e.g. `keyword`, `ansi256`, `hex`, etc.)
-
-```js
-var convert = require('color-convert');
-
-convert.rgb.hex(123, 45, 67);      // '7B2D43'
-convert.rgb.hex([123, 45, 67]);    // '7B2D43'
-```
-
-## Routing
-
-Conversions that don't have an _explicitly_ defined conversion (in [conversions.js](conversions.js)), but can be converted by means of sub-conversions (e.g. XYZ -> **RGB** -> CMYK), are automatically routed together. This allows just about any color model supported by `color-convert` to be converted to any other model, so long as a sub-conversion path exists. This is also true for conversions requiring more than one step in between (e.g. LCH -> **LAB** -> **XYZ** -> **RGB** -> Hex).
-
-Keep in mind that extensive conversions _may_ result in a loss of precision, and exist only to be complete. For a list of "direct" (single-step) conversions, see [conversions.js](conversions.js).
-
-# Contribute
-
-If there is a new model you would like to support, or want to add a direct conversion between two existing models, please send us a pull request.
-
-# License
-Copyright &copy; 2011-2016, Heather Arthur and Josh Junon. Licensed under the [MIT License](LICENSE).
