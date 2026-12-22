@@ -15,30 +15,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Verify command and collaborator permission
-        if: >-
-          contains(
-            fromJSON(format('[{0}]', toJSON(github.event.comment.body))),
-            '/summarize-pr'
-          )
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          ACTOR: ${{ github.actor }}
-        run: |
-          set -euo pipefail
-          permission=$(gh api "repos/$GH_REPO/collaborators/$ACTOR/permission" --jq '.permission')
-          case "$permission" in
-            admin|maintain|write) exit 0 ;;
-            *) echo "The /summarize-pr command requires write access." >&2; exit 78 ;;
-          esac
-
       - name: Build and post pull request summary
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.issue.number }}
           REQUESTED_BY: ${{ github.actor }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
         run: |
           set -euo pipefail
 
@@ -48,7 +31,7 @@ jobs:
             *) exit 0 ;;
           esac
 
-          if ! printf '%s' "${{ github.event.comment.body }}" | grep -qiE '(^|[[:space:]])/summarize-pr([[:space:]]|$)'; then
+          if ! printf '%s' "$COMMENT_BODY" | grep -qiE '(^|[[:space:]])/summarize-pr([[:space:]]|$)'; then
             exit 0
           fi
 
@@ -79,7 +62,7 @@ jobs:
 
           **Requested by:** @$REQUESTED_BY  
           **Author:** @$author  
-          **Branch:** \\`$head\\` → \\`$base\\`  
+          **Branch:** \`$head\` → \`$base\`  
           **Review state:** $review_decision  
           **Labels:** $labels
 
